@@ -367,6 +367,7 @@ namespace cafmaker
       // If the particle is not a primary, we might want to create a new particle if it wasn't created originally
       if (isPrimary != 1)
       {
+        [[maybe_unused]] caf::SRTrueParticle & srTruePart = truthMatch->GetTrueParticle(sr, srTrueInt, mcId, false, true);
         const auto pred = [&mcId](const caf::SRTrueParticle &part)
         { return part.G4ID == mcId; };
         truePartID.part = std::distance(srTrueInt.sec.begin(),
@@ -621,6 +622,7 @@ namespace cafmaker
         // If the particle is not a primary, we might want to create a new particle if it wasn't created originally
         if (isPrimary != 1)
         {
+        [[maybe_unused]] caf::SRTrueParticle & srTruePart = truthMatch->GetTrueParticle(sr, srTrueInt, mcId, false, true);
           const auto pred = [&mcId](const caf::SRTrueParticle &part)
           { return part.G4ID == mcId; };
           truePartID.part = std::distance(srTrueInt.sec.begin(),
