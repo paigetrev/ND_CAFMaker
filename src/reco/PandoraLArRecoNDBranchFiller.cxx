@@ -70,6 +70,7 @@ namespace cafmaker
       m_LArRecoNDTree->SetBranchAddress("nuVtxZ", &m_nuVtxZVect);
       m_LArRecoNDTree->SetBranchAddress("isRecoPrimary", &m_isRecoPrimaryVect);
       m_LArRecoNDTree->SetBranchAddress("recoPDG", &m_recoPDGVect);
+      m_LArRecoNDTree->SetBranchAddress("gotMatch", &m_gotMatchVect);
       if (m_inputHasTime){
         m_LArRecoNDTree->SetBranchAddress("t0", &m_particleT0);
       }
@@ -367,7 +368,6 @@ namespace cafmaker
       // If the particle is not a primary, we might want to create a new particle if it wasn't created originally
       if (isPrimary != 1)
       {
-        [[maybe_unused]] caf::SRTrueParticle & srTruePart = truthMatch->GetTrueParticle(sr, srTrueInt, mcId, false, true);
         const auto pred = [&mcId](const caf::SRTrueParticle &part)
         { return part.G4ID == mcId; };
         truePartID.part = std::distance(srTrueInt.sec.begin(),
@@ -586,7 +586,15 @@ namespace cafmaker
 
     for (int i = 0; i < nClusters; i++)
     {
+      // Check if a particle was matched in Pandora. If not then skip for now
+     
+      const long gotMatch = (m_gotMatchVect != nullptr) ? (*m_gotMatchVect)[i] : 0;
       
+      if(gotMatch==0)
+      {
+        continue;
+      }
+
       // Neutrino ID = vertex_id
       const long mcNuId = (m_mcNuIdVect != nullptr) ? (*m_mcNuIdVect)[i] : 0;
       // MC particle ID = traj_id
@@ -622,7 +630,6 @@ namespace cafmaker
         // If the particle is not a primary, we might want to create a new particle if it wasn't created originally
         if (isPrimary != 1)
         {
-        [[maybe_unused]] caf::SRTrueParticle & srTruePart = truthMatch->GetTrueParticle(sr, srTrueInt, mcId, false, true);
           const auto pred = [&mcId](const caf::SRTrueParticle &part)
           { return part.G4ID == mcId; };
           truePartID.part = std::distance(srTrueInt.sec.begin(),

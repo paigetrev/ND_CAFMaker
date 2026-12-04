@@ -104,6 +104,7 @@ namespace cafmaker
       std::vector<int> *m_recoPDGVect = nullptr;
       std::vector<float> *m_trackScoreVect = nullptr;
       std::vector<float> *m_particleT0 = nullptr;
+      std::vector<float> *m_gotMatchVect = nullptr;
       // TRACK VARIABLES
       std::vector<int> *m_trkfitPID_PDG = nullptr;
       std::vector<int> *m_trkfitPID_NDF = nullptr;
